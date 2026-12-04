@@ -131,6 +131,23 @@ export default function AdminNavbar() {
                             >
                                 Barang Hilang
                             </NavLink>
+
+                            {admin?.role !== "admin" && (
+                                <NavLink
+                                    to="/portal-akses-admin-mbg-kampus/petugas-admin"
+                                    end
+                                    tabIndex={isMenuOpen ? 0 : -1}
+                                    onClick={() => setIsMenuOpen(false)}
+                                    className={({ isActive }) =>
+                                        `block rounded-lg px-3 py-2 transition-all duration-200 ${isActive
+                                            ? 'bg-accent/10 text-ink font-semibold'
+                                            : 'hover:bg-black/5 hover:text-gray-600'
+                                        }`
+                                    }
+                                >
+                                    Petugas Admin
+                                </NavLink>
+                            )}
                         </nav>
 
                         <div className="border-t border-line-soft pt-3 px-3 flex flex-col space-y-3 text-[15px]">
@@ -144,6 +161,7 @@ export default function AdminNavbar() {
                             <button
                                 type="button"
                                 tabIndex={isMenuOpen ? 0 : -1}
+                                onClick={handleLogout}
                                 className="flex items-center gap-2 font-medium text-ink-soft hover:text-accent transition-colors duration-200 cursor-pointer w-fit"
                             >
                                 <LogOut size={16} />
